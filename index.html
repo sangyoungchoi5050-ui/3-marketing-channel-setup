@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>채널별 실행 가이드 — 궁능성시</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#15110b; --gold:#c8922a; --glt:#e5b84a; --gfaint:rgba(200,146,42,.09);
+  --rust:#8b3a1c; --stone:#f4efe6; --cream:#faf7f0; --mist:#e3dace;
+  --moss:#3d5a3e; --sky:#2a5c87; --red:#c0392b;
+  --r:10px; --sh:0 4px 20px rgba(21,17,11,.1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;}
+
+/* ── TOP ── */
+.topbar{background:var(--ink);padding:14px 24px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100;}
+.logo{font-family:'Noto Serif KR',serif;color:var(--gold);font-size:15px;font-weight:700;}
+.toppath{color:#999;font-size:12px;flex:1;}
+.tbk{background:none;border:1px solid #444;color:#aaa;padding:5px 14px;border-radius:4px;cursor:pointer;font-family:'Noto Sans KR';font-size:12px;transition:.2s;}
+.tbk:hover{border-color:var(--gold);color:var(--gold);}
+
+/* ── HERO ── */
+.hero{background:var(--ink);padding:48px 28px 40px;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% -5%,rgba(200,146,42,.16),transparent 65%);}
+.hbadge{display:inline-block;border:1px solid rgba(200,146,42,.4);color:var(--gold);font-size:11px;letter-spacing:2px;padding:4px 14px;border-radius:20px;margin-bottom:16px;}
+.hero h1{font-family:'Noto Serif KR',serif;color:#fff;font-size:clamp(18px,4.5vw,28px);line-height:1.5;font-weight:900;margin-bottom:10px;}
+.hero h1 em{color:var(--gold);font-style:normal;}
+.hero p{color:#bbb;font-size:13px;line-height:1.8;max-width:480px;margin:0 auto 20px;}
+.hdiv{width:50px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto 20px;}
+
+/* ── CHANNEL TABS ── */
+.ctabs{background:var(--ink);display:flex;overflow-x:auto;padding:0 16px;border-bottom:1px solid #2a2318;scrollbar-width:none;}
+.ctabs::-webkit-scrollbar{display:none;}
+.ctab{background:none;border:none;color:#777;padding:14px 16px;cursor:pointer;font-family:'Noto Sans KR';font-size:13px;border-bottom:2px solid transparent;white-space:nowrap;transition:.2s;display:flex;align-items:center;gap:6px;flex-shrink:0;}
+.ctab.on{color:var(--gold);border-bottom-color:var(--gold);}
+.ctab:hover:not(.on){color:#ccc;}
+
+/* ── CHANNEL COLOR THEMES ── */
+.ch-blog   { --chc:#19a557; --chfaint:rgba(25,165,87,.08); }
+.ch-yt     { --chc:#e62117; --chfaint:rgba(230,33,23,.07); }
+.ch-kakao  { --chc:#f9e000; --chfaint:rgba(249,224,0,.08); }
+.ch-insta  { --chc:#c13584; --chfaint:rgba(193,53,132,.08); }
+.ch-mail   { --chc:var(--sky); --chfaint:rgba(42,92,135,.08); }
+
+/* ── MAIN LAYOUT ── */
+.content{max-width:840px;margin:0 auto;padding:28px 20px 48px;}
+
+/* ── CHANNEL HEADER ── */
+.ch-header{display:flex;align-items:center;gap:16px;padding:22px;background:#fff;border-radius:var(--r);border:1.5px solid var(--mist);margin-bottom:20px;border-left:4px solid var(--chc, var(--gold));}
+.ch-icon{font-size:36px;}
+.ch-header h2{font-family:'Noto Serif KR',serif;font-size:20px;font-weight:700;margin-bottom:4px;}
+.ch-header .ch-sub{font-size:12px;color:#888;line-height:1.6;}
+.ch-tag{display:inline-block;background:var(--chfaint,var(--gfaint));border:1px solid rgba(0,0,0,.07);color:var(--chc,var(--gold));font-size:10px;padding:2px 8px;border-radius:12px;margin-right:4px;margin-top:4px;font-weight:600;}
+
+/* ── STEP FLOW ── */
+.stepflow{display:flex;flex-direction:column;gap:0;margin-bottom:24px;}
+.step{display:flex;gap:0;position:relative;}
+.step-left{display:flex;flex-direction:column;align-items:center;width:48px;flex-shrink:0;}
+.step-num{width:36px;height:36px;border-radius:50%;background:var(--chc,var(--gold));color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;z-index:1;}
+.step-line{width:2px;background:var(--mist);flex:1;min-height:20px;margin:4px 0;}
+.step-right{flex:1;padding:0 0 24px 16px;}
+.step-title{font-family:'Noto Serif KR',serif;font-size:15px;font-weight:700;margin-bottom:6px;color:var(--ink);display:flex;align-items:center;gap:8px;line-height:1.4;}
+.step-title .badge{font-size:10px;padding:2px 7px;border-radius:10px;background:var(--chfaint,var(--gfaint));color:var(--chc,var(--gold));border:1px solid rgba(0,0,0,.07);font-family:'Noto Sans KR';font-weight:600;}
+.step-body{font-size:13px;line-height:1.85;color:#555;}
+.step-body b{color:var(--ink);font-weight:600;}
+.step-body ul{padding-left:16px;margin:6px 0;}
+.step-body li{margin-bottom:4px;}
+.step-body code{background:var(--stone);padding:1px 6px;border-radius:3px;font-size:12px;font-family:'Courier New',monospace;color:var(--rust);}
+
+/* ── INFO BOX TYPES ── */
+.box{border-radius:8px;padding:14px 16px;margin:10px 0;font-size:13px;line-height:1.8;}
+.box.tip{background:rgba(61,90,62,.07);border:1px solid rgba(61,90,62,.2);border-left:3px solid var(--moss);}
+.box.warn{background:rgba(139,58,28,.06);border:1px solid rgba(139,58,28,.2);border-left:3px solid var(--rust);}
+.box.info{background:var(--gfaint);border:1px solid rgba(200,146,42,.2);border-left:3px solid var(--gold);}
+.box.code-box{background:var(--ink);color:#e8e0d0;font-family:'Courier New',monospace;font-size:12px;line-height:1.7;white-space:pre-wrap;word-break:break-all;}
+.box-title{font-weight:700;margin-bottom:4px;font-size:12px;letter-spacing:.5px;}
+
+/* ── CHECKLIST ── */
+.checklist{background:#fff;border:1.5px solid var(--mist);border-radius:var(--r);overflow:hidden;margin:10px 0;}
+.cl-title{padding:11px 16px;background:var(--stone);font-size:13px;font-weight:600;border-bottom:1px solid var(--mist);}
+.cl-item{display:flex;align-items:flex-start;gap:10px;padding:10px 16px;border-bottom:1px solid var(--mist);font-size:13px;color:#444;cursor:pointer;transition:.15s;}
+.cl-item:last-child{border-bottom:none;}
+.cl-item:hover{background:var(--stone);}
+.cl-item input[type=checkbox]{width:16px;height:16px;cursor:pointer;accent-color:var(--chc,var(--gold));flex-shrink:0;margin-top:2px;}
+.cl-item label{cursor:pointer;line-height:1.6;}
+.cl-item label.done{text-decoration:line-through;color:#bbb;}
+
+/* ── SCHEDULE TABLE ── */
+.stable{width:100%;border-collapse:collapse;font-size:12px;margin:10px 0;}
+.stable th{background:var(--ink);color:var(--gold);padding:9px 11px;text-align:left;font-weight:500;}
+.stable td{padding:9px 11px;border-bottom:1px solid var(--mist);background:#fff;color:#555;vertical-align:top;}
+.stable tr:hover td{background:var(--stone);}
+.stable .t-step{font-weight:700;color:var(--chc,var(--gold));white-space:nowrap;}
+
+/* ── TOOL CHIPS ── */
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;}
+.tool{display:inline-flex;align-items:center;gap:4px;background:#fff;border:1.5px solid var(--mist);border-radius:20px;padding:4px 11px;font-size:11px;color:#666;}
+
+/* ── COPY BUTTON ── */
+.copy-btn{display:inline-block;background:var(--chfaint,var(--gfaint));border:1px solid rgba(0,0,0,.08);color:var(--chc,var(--gold));font-size:11px;padding:3px 10px;border-radius:4px;cursor:pointer;margin-left:8px;font-family:'Noto Sans KR';transition:.2s;}
+.copy-btn:hover{opacity:.75;}
+
+/* ── OVERVIEW CARD ── */
+.overview{display:grid;grid-template-columns:repeat(5,1fr);gap:0;background:#fff;border:1.5px solid var(--mist);border-radius:var(--r);overflow:hidden;margin-bottom:28px;}
+@media(max-width:600px){.overview{grid-template-columns:1fr 1fr;}}
+.ov-item{padding:14px 10px;text-align:center;border-right:1px solid var(--mist);cursor:pointer;transition:.2s;}
+.ov-item:last-child{border-right:none;}
+.ov-item:hover{background:var(--stone);}
+.ov-icon{font-size:22px;margin-bottom:6px;}
+.ov-name{font-size:11px;font-weight:700;margin-bottom:2px;}
+.ov-day{font-size:10px;color:#aaa;}
+.ov-item.on{background:var(--gfaint);border-bottom:2px solid var(--gold);}
+
+/* ── TIMELINE STRIP ── */
+.timeline{display:flex;gap:0;margin-bottom:28px;background:#fff;border:1.5px solid var(--mist);border-radius:var(--r);overflow:hidden;}
+.tl-item{flex:1;padding:12px 8px;text-align:center;border-right:1px solid var(--mist);position:relative;}
+.tl-item:last-child{border-right:none;}
+.tl-day{font-size:10px;color:#aaa;margin-bottom:3px;}
+.tl-ch{font-size:11px;font-weight:700;margin-bottom:2px;}
+.tl-bar{height:4px;background:var(--mist);border-radius:2px;margin-top:6px;}
+.tl-bar.d0{background:#c8922a;}
+.tl-bar.d1{background:#c13584;}
+.tl-bar.d2{background:#19a557;}
+.tl-bar.d3{background:#e62117;}
+.tl-bar.d4{background:#f9e000;}
+.tl-bar.d5{background:#2a5c87;}
+
+/* ── SECTION HDR ── */
+.shd{font-family:'Noto Serif KR',serif;font-size:16px;font-weight:700;margin:24px 0 12px;padding-bottom:8px;border-bottom:2px solid var(--mist);display:flex;align-items:center;gap:8px;}
+.shd .dot{width:8px;height:8px;border-radius:50%;background:var(--chc,var(--gold));}
+
+/* ── SCREEN ── */
+.panel{display:none;animation:fi .4s ease;}
+.panel.on{display:block;}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="logo">궁능성시</span>
+  <span style="color:#444;font-size:11px">›</span>
+  <span class="toppath">P3 OSMU — 채널별 실행 가이드</span>
+</div>
+
+<div class="hero">
+  <div class="hbadge">P3 OSMU 엔진 · 채널별 실행 순서</div>
+  <h1>각 채널, <em>어떻게</em> 진행하나요?<br>방법과 순서를 단계별로 안내합니다</h1>
+  <div class="hdiv"></div>
+  <p>Day 0 허브(네이버 카페) 발행을 시작으로 5채널에 순서대로 배포합니다.<br>각 탭을 클릭해 채널별 상세 실행 가이드를 확인하세요.</p>
+</div>
+
+<!-- 6일 타임라인 -->
+<div style="max-width:840px;margin:0 auto;padding:20px 20px 0;">
+  <div style="font-size:12px;color:#888;margin-bottom:8px;font-weight:600">📅 6일 발행 타임라인</div>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-day">Day 0</div><div class="tl-ch">📋 카페</div><div style="font-size:9px;color:#aaa">허브</div><div class="tl-bar d0"></div></div>
+    <div class="tl-item"><div class="tl-day">Day 1</div><div class="tl-ch">📸 인스타</div><div style="font-size:9px;color:#aaa">도달·인지</div><div class="tl-bar d1"></div></div>
+    <div class="tl-item"><div class="tl-day">Day 2</div><div class="tl-ch">📝 블로그</div><div style="font-size:9px;color:#aaa">검색축적</div><div class="tl-bar d2"></div></div>
+    <div class="tl-item"><div class="tl-day">Day 3</div><div class="tl-ch">▶️ 유튜브</div><div style="font-size:9px;color:#aaa">알고리즘</div><div class="tl-bar d3"></div></div>
+    <div class="tl-item"><div class="tl-day">Day 4</div><div class="tl-ch">💬 카카오</div><div style="font-size:9px;color:#aaa">구독자</div><div class="tl-bar d4"></div></div>
+    <div class="tl-item"><div class="tl-day">Day 5</div><div class="tl-ch">📧 뉴스레터</div><div style="font-size:9px;color:#aaa">충성팬</div><div class="tl-bar d5"></div></div>
+  </div>
+</div>
+
+<!-- 채널 탭 -->
+<div class="ctabs" id="ctabs">
+  <button class="ctab on" onclick="show('blog')">📝 네이버 블로그</button>
+  <button class="ctab"    onclick="show('yt')">▶️ 유튜브 쇼츠</button>
+  <button class="ctab"    onclick="show('kakao')">💬 카카오채널</button>
+  <button class="ctab"    onclick="show('insta')">📸 인스타그램</button>
+  <button class="ctab"    onclick="show('mail')">📧 뉴스레터</button>
+</div>
+
+<!-- ================================================================ -->
+<!-- PANEL: 네이버 블로그 -->
+<!-- ================================================================ -->
+<div class="panel on ch-blog" id="p-blog">
+<div class="content">
+
+  <div class="ch-header">
+    <div class="ch-icon">📝</div>
+    <div>
+      <h2>네이버 블로그</h2>
+      <div class="ch-sub">
+        <span class="ch-tag">Day 2 발행</span>
+        <span class="ch-tag">검색·신뢰</span>
+        <span class="ch-tag">1,200~2,000자</span>
+        <span class="ch-tag">이미지 5장+</span>
+      </div>
+      <div style="font-size:12px;color:#aaa;margin-top:6px">허브 발행 다음 날 → SEO 검색 트래픽 누적용 Spoke</div>
+    </div>
+  </div>
+
+  <div class="shd"><span class="dot"></span>준비물 (작성 전 준비)</div>
+  <div class="tools">
+    <span class="tool">📷 투어 사진 5장 이상 (JPG·PNG)</span>
+    <span class="tool">🔑 SEO 키워드 2개 확정</span>
+    <span class="tool">🔗 네이버 카페 허브 글 URL</span>
+    <span class="tool">💻 네이버 블로그 로그인</span>
+  </div>
+
+  <div class="shd"><span class="dot"></span>단계별 작성 순서</div>
+  <div class="stepflow">
+
+    <div class="step">
+      <div class="step-left"><div class="step-num">1</div><div class="step-line"></div></div>
+      <div class="step-right">
+        <div class="step-title">블로그 접속 → 글쓰기 열기 <span class="badge">5분</span></div>
+        <div class="step-body">
+          <b>경로:</b> blog.naver.com → 내 블로그 → [글쓰기] 클릭<br>
+          에디터 모드: <b>스마트에디터 ONE</b> 사용 (기본값)
+          <div class="box tip">💡 모바일보다 PC 에디터가 이미지 배치와 SEO 설정에 유리합니다.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-left"><div class="step-num">2</div><div class="step-line"></div></div>
+      <div class="step-right">
+        <div class="step-title">제목 입력 <span class="badge">SEO 핵심</span></div>
+        <div class="step-body">
+          아래 제목을 그대로 붙여넣으세요:
+          <div class="box code-box">[양산 통도사 추천] "불상 없는 사찰"의 비밀 — 금강계단부터 7천 년 전 고래까지 당일치기 역사 걷기여행</div>
+          <b>제목 작성 원칙:</b>
+          <ul>
+            <li>핵심 키워드 <code>통도사 추천</code> 를 맨 앞 대괄호에 배치</li>
+            <li>물음표·의문형으로 검색 의도 자극 ("비밀")</li>
+            <li>숫자 포함 (<code>7천 년</code>) → CTR 향상</li>
+            <li>60자 이내 유지 (검색 결과 잘림 방지)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-left"><div class="step-num">3</div><div class="step-line"></div></div>
+      <div class="step-right">
+        <div class="step-title">대표 이미지 첫 번째 삽입 <span class="badge">썸네일 결정</span></div>
+        <div class="step-body">
+          첫 번째로 업로드한 이미지가 <b>네이버 검색 썸네일</b>이 됩니다.<br>
+          <b>추천 이미지:</b> 무풍한송길 전경 또는 반구대암각화 절벽 사진 (가로형)<br>
+          <ul>
+            <li>이미지 비율: 3:2 또는 16:9 권장</li>
+            <li>파일명 변경: <code>통도사-무풍한송길.jpg</code> (한글 키워드 포함)</li>
+            <li>이미지 ALT 텍스트: "양산 통도사 무풍한송길 걷기여행" 입력</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-left"><div class="step-num">4</div><div class="step-line"></div></div>
+      <div class="step-right">
+        <div class="step-title">본문 작성 — 5단 구조 <span class="badge">1,500자 목표</span></div>
+        <div class="step-body">
+          아래 구조대로 작성하되, 각 단락 사이에 <b>이미지 1장씩</b> 삽입:
+          <table class="stable">
+            <thead><tr><th>단락</th><th>내용</th><th>글자 수</th></tr></thead>
+            <tbody>
+              <tr><td class="t-step">① HOOK</td><td>"불상이 없는 절이 있다는 걸 아시나요?"로 시작 → 허브와 다른 각도의 첫 2문장</td><td>150~200자</td></tr>
+              <tr><td class="t-step">② 무풍한송길</td><td>매표소→일주문 소나무 숲길 묘사 + 힐링 포인트 구체적 서술</td><td>250~300자</td></tr>
+              <tr><td class="t-step">③ 금강계단</td><td>진신사리 의미 + 불상 없는 이유 해설 (전문성 신호)</td><td>300자</td></tr>
+              <tr><td class="t-step">④ 반구서원·반구대</td><td>정몽주 스토리 → 국보 암각화 데이터 (10m×4m, 7천년) 순서로</td><td>350자</td></tr>
+              <tr><td class="t-step">⑤ CTA</td><td>카페 링크 + "다음 투어 일정 확인" 마무리</td><td>100자</td></tr>
+            </tbody>
+          </table>
+          <div class="box warn">⚠️ 허브(카페) 글과 <b>첫 3줄 후킹을 반드시 다르게</b> 쓰세요 — 동일하면 네이버가 중복 콘텐츠로 감지합니다.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-left"><div class="step-num">5</div><div class="step-line"></div></div>
+      <div class="step-right">
+        <div class="step-title">태그(해시태그) 설정 <span class="badge">SEO 필수</span></div>
+        <div class="step-body">
+          글쓰기 하단 [태그 입력] 칸에 아래 태그를 순서대로 입력:
+          <div class="box code-box">통도사추천코스, 반구대암각화, 양산통도사, 역사여행, 걷기여행, 문화유산여행, 당일치기여행, 통도사무풍한송길, 울산여행, 궁능성시</div>
+          <b>태그 원칙:</b> 검색량 높은 것 앞에, 브랜드 태그(<code>궁능성시</code>) 마지막
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-left"><div class="step-num">6</div><div class="step-line"></div></div>
+      <div class="step-right">
+        <div class="step-title">카테고리 · 공개 설정 <span class="badge">발행 전 필수</span></div>
+        <div class="step-body">
+          <ul>
+            <li><b>카테고리:</b> "투어 후기" 또는 "역사 걷기여행" (미리 만들어두기)</li>
+            <li><b>공개 설정:</b> 전체 공개</li>
+            <li><b>CCL 설정:</b> 저작자 표시 (상업적 이용 금지)</li>
+            <li><b>발행 시간:</b> 허브 발행 후 <b>25~30시간 후</b> (알고리즘 간격)</li>
+          </ul>
+          <div class="box tip">💡 발행 시간은 <b>오전 7~9시</b> 또는 <b>오후 9~11시</b>가 네이버 블로그 지수에 유리합니다.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-left"><div class="step-num">7</div><div class="step-line"></div></div>
+      <div class="step-right">
+        <div class="step-title">발행 후 작업 <span class="badge">10분</span></div>
+        <div class="step-body">
+          <ul>
+            <li>네이버 서치어드바이저 → [사이트 관리] → URL 수집 요청 (색인 촉진)</li>
+            <li>카페 허브 글 댓글에 블로그 글 링크 댓글로 추가</li>
+            <li>유튜브 커뮤니티탭에도 블로그 링크 공유 (Day 3 업로드 시)</li>
+          </ul>
+          <div class="box info">📌 UTM 링크 사용: 카페 CTA 링크에 <code>?utm_source=naver-blog&utm_medium=organic&utm_campaign=2026Q2_tour0517</code> 추가</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 체크리스트 -->
+  <div class="shd"><span class="dot"></span>발행 전 최종 체크리스트</div>
+  <div class="checklist">
+    <div class="cl-title">📝 네이버 블로그 발행 체크</div>
+    <div class="cl-item"><input type="checkbox" id="b1" onchange="chk(this)"><label for="b1">제목에 핵심 키워드 <code>통도사 추천</code> 포함</label></div>
+    <div class="cl-item"><input type="checkbox" id="b2" onchange="chk(this)"><label for="b2">첫 번째 이미지 파일명에 키워드 포함 (한글 가능)</label></div>
+    <div class="cl-item"><input type="checkbox" id="b3" onchange="chk(this)"><label for="b3">HOOK 첫 3줄이 카페 허브 글과 다름</label></div>
+    <div class="cl-item"><input type="checkbox" id="b4" onchange="chk(this)"><label for="b4">이미지 5장 이상 삽입, 단락마다 1장</label></div>
+    <div class="cl-item"><input type="checkbox" id="b5" onchange="chk(this)"><label for="b5">태그 10개 입력 완료</label></div>
+    <div class="cl-item"><input type="checkbox" id="b6" onchange="chk(this)"><label for="b6">본문 내 카페 링크 CTA 포함</label></div>
+    <div class="cl-item"><input type="checkbox" id="b7" onchange="chk(this)"><label for="b7">전체 공개 설정 확인</label></div>
+    <div class="cl-item"><input type="checkbox" id="b8" onchange="chk(this)"><label for="b8">발행 후 서치어드바이저 URL 수집 요청</label></div>
+  </div>
+
+</div>
+</div>
+
+<!-- ================================================================ -->
+<!-- PANEL: 유튜브 쇼츠 -->
+<!-- ================================================================ -->
+<div class="panel ch-yt" id="p-yt">
+<div class="content">
+
+  <div class="ch-header">
+    <div class="ch-icon">▶️</div>
+    <div>
+      <h2>유튜브 쇼츠</h2>
+      <div class="ch-sub">
+        <span class="ch-tag">Day 3 발행</span>
+        <span class="ch-tag">시연·체류</span>
+        <span class="ch-tag">60초 이하</span>
+        <span class="ch-tag">세로형 9:16</span>
+      </div>
+      <div style="font-size:12px;color:#aaa;margin-top:6px">알고리즘 추천 확산 목적 — 신규 유입 극대화</div>
+    </div>
+  </div>
+
+  <div class="shd"><span class="dot"></span>준비물</div>
+  <div class="tools">
+    <span class="tool">📹 세로형 영상 클립 (9:16 비율)</span>
+    <span class="tool">🎙️ 대표 보이스오버 또는 자막</span>
+    <span class="tool">✂️ 편집 앱 (캡컷·VLLO·CapCut)</span>
+    <span class="tool">📱 유튜브 스튜디오 앱 or PC</span>
+  </div>
+
+  <div class="shd"><span class="dot"></span>촬영 → 편집 → 업로드 순서</div>
+  <div class="stepflow">
+
+    <div class="step">
+      <div class="step-left"><div class="step-num">1</div><div class="step-line"></div></div>
+      <div class="step-right">
+        <div class="step-title">촬영 클립 구성 (60초 분량) <span class="badge">현장 촬영</span></div>
+        <div class="step-body">
+          <table class="stable">
+            <thead><tr><th>시간</th><th>장면</th><th>촬영 팁</th></tr></thead>
+            <tbody>
+              <tr><td class="t-step">0~5초</td><td>반구대 절벽 고래 클로즈업</td><td>망원경 화면 클로즈업 or 박물관 모형</td></tr>
+              <tr><td class="t-step">6~20초</td><td>무풍한송길 보행 영상</td><td>핸드헬드 걷기 숏 (흔들림 OK, 생동감)</td></tr>
+              <tr><td class="t-step">21~40초</td><td>대표님 해설 장면</td><td>측면 45° 앵글, 배경에 유적 포함</td></tr>
+              <tr><td class="t-step">41~55초</td><td>암각화박물관 건물 외관</td><td>풀샷 + 천천히 패닝</td></tr>
+              <tr><td class="t-step">56~60초</td><td>참가자들 단체 컷</td><td>밝은 표정, 유적 앞에서</td></tr>
+            </tbody>
+          </table>
+          <div class="box tip">💡 현장 촬영이 어려우면 박물관 모형·사진 슬라이드 + 자막으로 대체 가능합니다.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-left"><div class="step-num">2</div><div class="step-line"></div></div>
+      <div class="step-right">
+        <div class="step-title">캡컷(CapCut)으로 편집 <span class="badge">20~30분</span></div>
+        <div class="step-body">
+          <ul>
+            <li><b>비율 설정:</b> 9:16 (쇼츠 필수) → 새 프로젝트에서 1080×1920 선택</li>
+            <li><b>클립 순서:</b> 위 표 순서대로 타임라인 배치</li>
+            <li><b>자막:</b> "이게 7천년 전 기록입니다" → 큰 자막, 화면 하단 1/3 위치</li>
+            <li><b>VO:</b> 대표님 목소리 녹음 또는 AI 성우 (클로바 더빙) 삽입</li>
+            <li><b>배경음악:</b> 유튜브 오디오 보관함 → 무료 사용 가능 곡 선택</li>
+            <li><b>엔딩 자막:</b> "다음 투어 일정 → 카페 링크" 5초 유지</li>
+          </ul>
+          <div class="box warn">⚠️ 저작권 음악 사용 시 수익화 제한. 반드시 <b>유튜브 오디오 보관함</b> 또는 <b>무료 라이선스 음원</b> 사용.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-left"><div class="step-num">3</div><div class="step-line"></div></div>
+      <div class="step-right">
+        <div class="step-title">유튜브 스튜디오 업로드 <span class="badge">15분</span></div>
+        <div class="step-body">
+          <b>제목 (그대로 입력):</b>
+          <div class="box code-box">7천 년 전 고래를 만나러 갔습니다 | 반구대암각화 현장 해설 60초 #Shorts</div>
+          <b>설명란:</b>
+          <div class="box code-box">궁능성시길 — 아는 만큼 보이는 문화유산 걷기여행 🏛️
+
+✅ 이번 투어: 양산 통도사 → 반구서원 → 반구대암각화 → 암각화박물관
+✅ 7천 년 전 선사인들이 새긴 세계 최고 포경 유적 (국보)
+
+📌 다음 투어 일정 확인: https://cafe.naver.com/gtmakorea
+📺 더 많은 역사 현장 영상: @jhckoreawalkingtour3972
+
+#반구대암각화 #통도사 #궁능성시 #역사여행 #걷기여행 #문화유산 #50대여행 #양산여행 #울산여행 #역사탐방</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-left"><div class="step-num">4</div><div class="step-line"></div></div>
+      <div class="step-right">
+        <div class="step-title">업로드 세부 설정 <span class="badge">발행 전 필수</span></div>
+        <div class="step-body">
+          <ul>
+            <li><b>공개 여부:</b> 공개 (즉시)</li>
+            <li><b>카테고리:</b> 여행 및 이벤트</li>
+            <li><b>썸네일:</b> 고래 클로즈업 이미지 + 노란 텍스트 "7천년 전 기록" 직접 업로드</li>
+            <li><b>태그:</b> 반구대암각화, 통도사, 역사여행, 걷기여행, 궁능성시 (5~10개)</li>
+            <li><b>자막:</b> 자동 생성 확인 후 수정 (오자 교정)</li>
+            <li><b>최종화면:</b> 채널 구독 버튼 + 카페 링크 카드 추가</li>
+          </ul>
+          <div class="box tip">💡 쇼츠는 #Shorts 해시태그가 설명란에 있으면 자동으로 쇼츠 피드에 분류됩니다. 제목 끝에도 추가하세요.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-left"><div class="step-num">5</div><div class="step-line"></div></div>
+      <div class="step-right">
+        <div class="step-title">업로드 후 작업 <span class="badge">5분</span></div>
+        <div class="step-body">
+          <ul>
+            <li>카카오채널·네이버 블로그 댓글에 유튜브 링크 공유</li>
+            <li>유튜브 커뮤니티탭에 "새 영상 업로드" 공지 게시</li>
+            <li>48시간 후 유튜브 스튜디오 분석 탭에서 노출·시청 지속률 확인</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="shd"><span class="dot"></span>발행 전 체크리스트</div>
+  <div class="checklist">
+    <div class="cl-title">▶️ 유튜브 쇼츠 체크</div>
+    <div class="cl-item"><input type="checkbox" id="y1" onchange="chk(this)"><label for="y1">영상 비율 9:16 (세로) 확인</label></div>
+    <div class="cl-item"><input type="checkbox" id="y2" onchange="chk(this)"><label for="y2">60초 이하 (쇼츠 조건)</label></div>
+    <div class="cl-item"><input type="checkbox" id="y3" onchange="chk(this)"><label for="y3">제목에 #Shorts 포함</label></div>
+    <div class="cl-item"><input type="checkbox" id="y4" onchange="chk(this)"><label for="y4">썸네일 직접 업로드 (자동생성 X)</label></div>
+    <div class="cl-item"><input type="checkbox" id="y5" onchange="chk(this)"><label for="y5">설명란에 카페 링크 포함</label></div>
+    <div class="cl-item"><input type="checkbox" id="y6" onchange="chk(this)"><label for="y6">저작권 없는 배경음악 사용</label></div>
+    <div class="cl-item"><input type="checkbox" id="y7" onchange="chk(this)"><label for="y7">최종화면 구독 버튼 설정</label></div>
+  </div>
+
+</div>
+</div>
+
+<!-- ================================================================ -->
+<!-- PANEL: 카카오채널 -->
+<!-- ================================================================ -->
+<div class="panel ch-kakao" id="p-kakao">
+<div class="content">
+
+  <div class="ch-header">
+    <div class="ch-icon">💬</div>
+    <div>
+      <h2>카카오채널 (카카오톡 채널)</h2>
+      <div class="ch-sub">
+        <span class="ch-tag">Day 4 발행</span>
+        <span class="ch-tag">친밀·직접</span>
+        <span class="ch-tag">200~400자</span>
+        <span class="ch-tag">이미지 1장</span>
+      </div>
+      <div style="font-size:12px;color:#aaa;margin-top:6px">구독자 직접 도달 — 오픈율 가장 높은 채널</div>
+    </div>
+  </div>
+
+  <div class="shd"><span class="dot"></span>준비물</div>
+  <div class="tools">
+    <span class="tool">📱 카카오 비즈니스 계정</span>
+    <span class="tool">🖼️ 대표 사진 1장 (1:1 or 1.91:1)</span>
+    <span class="tool">🔗 카페 글 URL (단축 URL 권장)</span>
+    <span class="tool">💻 카카오 비즈니스 관리자센터</span>
+  </div>
+
+  <div class="shd"><span class="dot"></span>단계별 발송 순서</div>
+  <div class="stepflow">
+
+    <div class="step">
+      <div class="step-left"><div class="step-num">1</div><div class="step-line"></div></div>
+      <div class="step-right">
+        <div class="step-title">카카오 비즈니스 접속 <span class="badge">2분</span></div>
+        <div class="step-body">
+          <b>경로:</b> business.kakao.com → 채널 관리 → 메시지 보내기
+          <div class="box tip">💡 카카오 채널이 없다면: kakao.com/channel 에서 무료로 개설 가능. 채널 이름 = <b>궁능성시</b> 로 설정.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-left"><div class="step-num">2</div><div class="step-line"></div></div>
+      <div class="step-right">
+        <div class="step-title">메시지 유형 선택 <span class="badge">이미지형 추천</span></div>
+        <div class="step-body">
+          <b>[기본 메시지] → 이미지형</b> 선택 (이미지 1장 + 텍스트 + 버튼 1개)<br><br>
+          <b>이미지 업로드:</b> 무풍한송길 또는 반구대암각화 대표 사진 1장<br>
+          권장 크기: <code>800×400px</code> (1.91:1 비율)
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-left"><div class="step-num">3</div><div class="step-line"></div></div>
+      <div class="step-right">
+        <div class="step-title">메시지 본문 입력 <span class="badge">복사 붙여넣기</span></div>
+        <div class="step-body">
+          <div class="box code-box">안녕하세요, 궁능성시 조정화 대표입니다 🙏
+
+5.17 양산·울산 투어가 무사히 마무리됐습니다.
+통도사 무풍한송길의 고즈넉한 기운과
+7천 년 전 선사인들의 고래잡이 기록 —
+아는 만큼 보이는 하루였습니다.
+
+📸 투어 후기 전문과 다음 일정은
+아래 링크에서 확인해 주세요.</div>
+          <b>글자 수 확인:</b> 위 텍스트 약 <b>140자</b> → 400자 이내 ✅
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-left"><div class="step-num">4</div><div class="step-line"></div></div>
+      <div class="step-right">
+        <div class="step-title">버튼(링크) 설정 <span class="badge">필수</span></div>
+        <div class="step-body">
+          <ul>
+            <li><b>버튼 텍스트:</b> "후기 전문 보기"</li>
+            <li><b>링크 URL:</b> 네이버 카페 후기 글 URL</li>
+            <li>UTM 파라미터 추가: <code>?utm_source=kakaotalk&utm_medium=social&utm_campaign=2026Q2_tour0517&utm_content=spoke-kakao-001</code></li>
+          </ul>
+          <div class="box info">📌 단축 URL은 bit.ly 또는 naver.me 사용 — 카카오 메시지 글자 수 절약</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-left"><div class="step-num">5</div><div class="step-line"></div></div>
+      <div class="step-right">
+        <div class="step-title">발송 시간 설정 <span class="badge">예약 발송</span></div>
+        <div class="step-body">
+          <ul>
+            <li><b>발송 시간:</b> 허브 발행 4일 후 (Day 4)</li>
+            <li><b>최적 시간대:</b> 오전 10시 또는 오후 7~8시 (50~70대 스마트폰 활성 시간)</li>
+            <li><b>예약 발송 설정:</b> [예약] 탭 → 날짜·시간 지정 → [예약 확인]</li>
+          </ul>
+          <div class="box tip">💡 즉시 발송보다 <b>예약 발송</b>이 실수 방지에 유리합니다. 발송 전 미리보기로 최종 확인하세요.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-left"><div class="step-num">6</div><div class="step-line"></div></div>
+      <div class="step-right">
+        <div class="step-title">발송 후 반응 확인 <span class="badge">24시간 내</span></div>
+        <div class="step-body">
+          카카오 비즈니스 → 채널 분석 탭에서:
+          <ul>
+            <li>발송수 / 오픈수 / 오픈율 확인</li>
+            <li>링크 클릭수 확인</li>
+            <li>친구 추가·차단 수 모니터링</li>
+          </ul>
+          <b>목표 오픈율:</b> 카카오채널 평균 15~25% → 20% 이상이면 양호
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="shd"><span class="dot"></span>발행 전 체크리스트</div>
+  <div class="checklist">
+    <div class="cl-title">💬 카카오채널 체크</div>
+    <div class="cl-item"><input type="checkbox" id="k1" onchange="chk(this)"><label for="k1">이미지 800×400px 이상, 1.91:1 비율</label></div>
+    <div class="cl-item"><input type="checkbox" id="k2" onchange="chk(this)"><label for="k2">본문 400자 이내 확인</label></div>
+    <div class="cl-item"><input type="checkbox" id="k3" onchange="chk(this)"><label for="k3">버튼 링크 URL 정상 작동 테스트</label></div>
+    <div class="cl-item"><input type="checkbox" id="k4" onchange="chk(this)"><label for="k4">UTM 파라미터 링크에 포함</label></div>
+    <div class="cl-item"><input type="checkbox" id="k5" onchange="chk(this)"><label for="k5">예약 시간 Day 4 오전 10시 설정</label></div>
+    <div class="cl-item"><input type="checkbox" id="k6" onchange="chk(this)"><label for="k6">미리보기로 모바일 화면 확인</label></div>
+  </div>
+
+</div>
+</div>
+
+<!-- ================================================================ -->
+<!-- PANEL: 인스타그램 -->
+<!-- ================================================================ -->
+<div class="panel ch-insta" id="p-insta">
+<div class="content">
+
+  <div class="ch-header">
+    <div class="ch-icon">📸</div>
+    <div>
+      <h2>인스타그램 캐러셀</h2>
+      <div class="ch-sub">
+        <span class="ch-tag">Day 1 발행</span>
+        <span class="ch-tag">시각·감성</span>
+        <span class="ch-tag">캐러셀 7장</span>
+        <span class="ch-tag">캡션 130자</span>
+      </div>
+      <div style="font-size:12px;color:#aaa;margin-top:6px">허브 발행 다음날 — 가장 빠른 도달·인지 확산</div>
+    </div>
+  </div>
+
+  <div class="shd"><span class="dot"></span>준비물</div>
+  <div class="tools">
+    <span class="tool">🖼️ 투어 사진 7장 (정사각형 1:1)</span>
+    <span class="tool">🎨 캔바(Canva) 또는 미리캔버스</span>
+    <span class="tool">📱 인스타그램 계정 (비즈니스)</span>
+    <span class="tool">🔗 링크트리 또는 카페 URL</span>
+  </div>
+
+  <div class="shd"><span class="dot"></span>캐러셀 제작 → 업로드 순서</div>
+  <div class="stepflow">
+
+    <div class="step">
+      <div class="step-left"><div class="step-num">1</div><div class="step-line"></div></div>
+      <div class="step-right">
+        <div class="step-title">캔바에서 캐러셀 템플릿 준비 <span class="badge">20분</span></div>
+        <div class="step-body">
+          <b>경로:</b> canva.com → 새 디자인 → Instagram 게시물 (정사각형 1080×1080px)<br><br>
+          <b>7장 슬라이드 구성:</b>
+          <table class="stable">
+            <thead><tr><th>슬라이드</th><th>이미지</th><th>텍스트 오버레이</th></tr></thead>
+            <tbody>
+              <tr><td class="t-step">1 커버</td><td>반구대 절벽 전경</td><td><b>"7천년 전 고래를 만나러 갔습니다"</b> (큰 텍스트)</td></tr>
+              <tr><td class="t-step">2</td><td>무풍한송길 소나무 숲</td><td>"일상의 잡념이 비워지는 길" (작은 텍스트)</td></tr>
+              <tr><td class="t-step">3</td><td>금강계단 정면</td><td>"불상 없는 이유를 알게 됐다"</td></tr>
+              <tr><td class="t-step">4</td><td>반구서원 전경</td><td>"정몽주 선생의 시름이 서린 곳"</td></tr>
+              <tr><td class="t-step">5</td><td>반구대암각화 망원경 화면</td><td>"경이로운 사실성, 국보 제285호"</td></tr>
+              <tr><td class="t-step">6</td><td>암각화박물관 고래 건물</td><td>(텍스트 없음 or 짧은 설명)</td></tr>
+              <tr><td class="t-step">7 CTA</td><td>단체 사진 or 브랜드 컬러 배경</td><td>"함께 걸을 분? → 링크 클릭 🙏"</td></tr>
+            </tbody>
+          </table>
+          <div class="box tip">💡 <b>일관된 텍스트 위치</b>를 유지하세요 (모든 슬라이드 하단 1/3). 폰트는 2종 이내, 컬러는 2~3색 이내.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-left"><div class="step-num">2</div><div class="step-line"></div></div>
+      <div class="step-right">
+        <div class="step-title">이미지 내보내기 <span class="badge">5분</span></div>
+        <div class="step-body">
+          캔바 → [공유] → [다운로드] → PNG (고품질) 선택 → 7장 일괄 다운로드<br>
+          파일명 자동 설정: 슬라이드 순서대로 번호 붙음 (1.png ~ 7.png)
+          <div class="box warn">⚠️ JPG보다 <b>PNG</b>가 텍스트 선명도 유지에 유리합니다. 파일 크기가 크면 TinyPNG로 압축 후 업로드.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-left"><div class="step-num">3</div><div class="step-line"></div></div>
+      <div class="step-right">
+        <div class="step-title">인스타그램 게시물 작성 <span class="badge">10분</span></div>
+        <div class="step-body">
+          <b>업로드 방법:</b> 인스타그램 앱 → [+] → 사진 7장 순서대로 선택<br><br>
+          <b>캡션 (그대로 입력):</b>
+          <div class="box code-box">아는 만큼 보이는 문화유산 걷기 🏛️
+
+통도사 무풍한송길 → 반구대 7천년 고래까지
+궁능성시길은 여행이 아니라 체험입니다.
+
+📌 다음 투어 일정 → 프로필 링크에서 확인
+
+#궁능성시 #역사걷기여행 #반구대암각화 #통도사 #걷기여행 #문화유산여행 #양산여행 #울산여행 #50대여행 #역사탐방 #당일치기여행</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-left"><div class="step-num">4</div><div class="step-line"></div></div>
+      <div class="step-right">
+        <div class="step-title">위치 태그 · 협업 계정 설정 <span class="badge">도달 확장</span></div>
+        <div class="step-body">
+          <ul>
+            <li><b>위치 태그:</b> "반구대암각화" 또는 "통도사" 검색 후 선택</li>
+            <li><b>공동 작성자 태그:</b> 함께한 기자단 계정 태그 (동의 필요)</li>
+            <li><b>프로필 링크:</b> 링크트리 또는 네이버 카페 URL로 업데이트</li>
+          </ul>
+          <div class="box tip">💡 위치 태그를 설정하면 해당 장소 검색 시 게시물이 노출됩니다. 특히 <b>통도사</b> 태그는 방문객 검색 트래픽이 높습니다.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-left"><div class="step-num">5</div><div class="step-line"></div></div>
+      <div class="step-right">
+        <div class="step-title">발행 시간 설정 <span class="badge">인사이트 활용</span></div>
+        <div class="step-body">
+          <b>최적 발행 시간 (50~70대 타겟):</b> <code>오전 7~9시</code> 또는 <code>오후 7~9시</code><br>
+          인스타그램 [프로페셔널 대시보드] → 인사이트 → 팔로워 활동 시간대 참고<br><br>
+          <b>예약 발행:</b> Meta Business Suite 앱 → [만들기] → 예약 설정 가능
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-left"><div class="step-num">6</div><div class="step-line"></div></div>
+      <div class="step-right">
+        <div class="step-title">댓글 초기 반응 관리 <span class="badge">발행 후 1시간</span></div>
+        <div class="step-body">
+          발행 후 1시간 내 댓글에 신속 답변 → 알고리즘 반응성 신호
+          <div class="box info">📌 첫 번째 댓글로 <b>대표 계정에서 직접 추가 해시태그</b> 달기: <code>#궁능성시길 #현장해설여행</code></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="shd"><span class="dot"></span>발행 전 체크리스트</div>
+  <div class="checklist">
+    <div class="cl-title">📸 인스타그램 체크</div>
+    <div class="cl-item"><input type="checkbox" id="i1" onchange="chk(this)"><label for="i1">이미지 7장 1080×1080px, 순서 확인</label></div>
+    <div class="cl-item"><input type="checkbox" id="i2" onchange="chk(this)"><label for="i2">커버(1번) 슬라이드 임팩트 충분</label></div>
+    <div class="cl-item"><input type="checkbox" id="i3" onchange="chk(this)"><label for="i3">캡션 해시태그 11개 입력</label></div>
+    <div class="cl-item"><input type="checkbox" id="i4" onchange="chk(this)"><label for="i4">위치 태그 설정 (통도사 or 반구대암각화)</label></div>
+    <div class="cl-item"><input type="checkbox" id="i5" onchange="chk(this)"><label for="i5">프로필 링크 최신 카페 URL로 업데이트</label></div>
+    <div class="cl-item"><input type="checkbox" id="i6" onchange="chk(this)"><label for="i6">발행 후 1시간 내 댓글 모니터링 계획</label></div>
+  </div>
+
+</div>
+</div>
+
+<!-- ================================================================ -->
+<!-- PANEL: 뉴스레터 -->
+<!-- ================================================================ -->
+<div class="panel ch-mail" id="p-mail">
+<div class="content">
+
+  <div class="ch-header">
+    <div class="ch-icon">📧</div>
+    <div>
+      <h2>뉴스레터 (이메일)</h2>
+      <div class="ch-sub">
+        <span class="ch-tag">Day 5 발행</span>
+        <span class="ch-tag">전문·충성</span>
+        <span class="ch-tag">600~800자</span>
+        <span class="ch-tag">목요일 오전 10시</span>
+      </div>
+      <div style="font-size:12px;color:#aaa;margin-top:6px">충성 구독자 직접 도달 — 예약 전환율 가장 높은 채널</div>
+    </div>
+  </div>
+
+  <div class="shd"><span class="dot"></span>준비물 · 발송 도구</div>
+  <div class="tools">
+    <span class="tool">📋 구독자 리스트 (이메일 목록)</span>
+    <span class="tool">✉️ 스티비(stibee) 또는 메일침프</span>
+    <span class="tool">🖼️ 대표 이미지 1~2장</span>
+    <span class="tool">🔗 카페 글 URL + UTM 링크</span>
+  </div>
+  <div class="box info" style="margin-bottom:16px">📌 <b>추천 도구: 스티비(stibee.com)</b> — 한국어 최적화, 무료 플랜 500명까지. 월 50만원 예산 내 운영 가능.</div>
+
+  <div class="shd"><span class="dot"></span>뉴스레터 작성 → 발송 순서</div>
+  <div class="stepflow">
+
+    <div class="step">
+      <div class="step-left"><div class="step-num">1</div><div class="step-line"></div></div>
+      <div class="step-right">
+        <div class="step-title">스티비 새 레터 만들기 <span class="badge">5분</span></div>
+        <div class="step-body">
+          stibee.com → 이메일 → [새 이메일] → 기본 블록 에디터 선택<br><br>
+          <b>레이아웃:</b> 헤더 이미지 → 본문 1단 → 버튼 CTA → 푸터
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-left"><div class="step-num">2</div><div class="step-line"></div></div>
+      <div class="step-right">
+        <div class="step-title">제목·발신자 설정 <span class="badge">오픈율 결정</span></div>
+        <div class="step-body">
+          <b>제목 (그대로 입력):</b>
+          <div class="box code-box">이 여행에서 처음 알았습니다 — 불상 없는 절의 비밀</div>
+          <b>프리헤더 (미리보기 텍스트):</b>
+          <div class="box code-box">통도사 금강계단, 반구대 7천년 고래... 아는 만큼 보이는 궁능성시길 5월 후기</div>
+          <b>발신자 이름:</b> <code>조정화 (궁능성시)</code> — 브랜드명보다 <b>사람 이름</b>이 오픈율 높음<br>
+          <b>발신 이메일:</b> 도메인 이메일 권장 (예: info@gnsst.kr)
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-left"><div class="step-num">3</div><div class="step-line"></div></div>
+      <div class="step-right">
+        <div class="step-title">본문 작성 (600자 구조) <span class="badge">복사 붙여넣기</span></div>
+        <div class="step-body">
+          <div class="box code-box">구독자 여러분, 조정화 대표입니다.
+
+──────────────────────────
+5월 햇살이 쏟아지는 아침, 통도사 무풍한송길에서
+일상의 잡념이 조용히 가벼워지는 순간을 경험했습니다.
+금강계단 앞에 서자 "왜 이 절에는 불상이 없을까" —
+그 물음의 답을 현장에서 직접 알게 됐습니다.
+──────────────────────────
+
+✅ 통도사: 진신사리를 모셔 불상이 없는 유네스코 유산
+✅ 반구서원: 정몽주 선생이 시름을 달랬던 대곡천 절경
+✅ 반구대암각화: 7천년 전 고래잡이를 새긴 세계 최고 포경 유적 (국보)
+
+15년간 현장을 걸으며 느낀 것이 있습니다.
+"아는 만큼 보인다" — 이것이 궁능성시길이
+단순 관광과 다른 이유입니다.
+
+──────────────────────────
+📌 5월 후기 전문 읽기 → [아래 버튼]
+📌 6월 일정 예약 → 카페 공지 확인
+──────────────────────────
+
+함께 걸어주셔서 감사합니다 🙏
+조정화 드림</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-left"><div class="step-num">4</div><div class="step-line"></div></div>
+      <div class="step-right">
+        <div class="step-title">CTA 버튼 설정 <span class="badge">전환 핵심</span></div>
+        <div class="step-body">
+          <ul>
+            <li><b>버튼 텍스트:</b> "후기 전문 읽기 →"</li>
+            <li><b>버튼 색상:</b> 브랜드 골드 계열 (#c8922a)</li>
+            <li><b>링크:</b> 카페 허브 글 URL + UTM 파라미터</li>
+          </ul>
+          <div class="box code-box">UTM 링크 예시:
+https://cafe.naver.com/gtmakorea/[글번호]?utm_source=newsletter&utm_medium=email&utm_campaign=2026Q2_tour0517&utm_content=spoke-email-001</div>
+          <div class="box tip">💡 버튼은 본문 중간과 마지막, <b>2번</b> 배치 → 스크롤 위치에 따른 클릭 기회 증가</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-left"><div class="step-num">5</div><div class="step-line"></div></div>
+      <div class="step-right">
+        <div class="step-title">테스트 발송 → 최종 확인 <span class="badge">발송 전 필수</span></div>
+        <div class="step-body">
+          스티비 → [테스트 발송] → 본인 이메일로 먼저 수신 확인
+          <ul>
+            <li>모바일 수신 화면 확인 (Gmail 앱, 네이버 메일 앱)</li>
+            <li>이미지 로딩 정상 여부</li>
+            <li>CTA 버튼 링크 클릭 → 카페 이동 확인</li>
+            <li>수신 거부 링크 정상 작동 (법적 의무)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-left"><div class="step-num">6</div><div class="step-line"></div></div>
+      <div class="step-right">
+        <div class="step-title">예약 발송 설정 <span class="badge">목요일 오전 10시</span></div>
+        <div class="step-body">
+          스티비 → [발송 예약] → <b>허브 발행 +5일 목요일 10:00</b> 설정<br><br>
+          <b>이유:</b> 목요일 10시는 직장인·시니어 모두 스마트폰 확인율이 높은 시간대 (스티비 국내 데이터 기준 오픈율 최상위)
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-left"><div class="step-num">7</div><div class="step-line"></div></div>
+      <div class="step-right">
+        <div class="step-title">발송 후 성과 확인 <span class="badge">48시간 내</span></div>
+        <div class="step-body">
+          스티비 통계 → 목표 수치:
+          <table class="stable">
+            <thead><tr><th>지표</th><th>목표치</th><th>확인 방법</th></tr></thead>
+            <tbody>
+              <tr><td>오픈율</td><td>25% 이상</td><td>스티비 대시보드</td></tr>
+              <tr><td>클릭률 (CTR)</td><td>5% 이상</td><td>버튼 클릭수 / 오픈수</td></tr>
+              <tr><td>수신 거부율</td><td>0.5% 이하</td><td>수신 거부 현황</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="shd"><span class="dot"></span>발송 전 체크리스트</div>
+  <div class="checklist">
+    <div class="cl-title">📧 뉴스레터 발송 체크</div>
+    <div class="cl-item"><input type="checkbox" id="m1" onchange="chk(this)"><label for="m1">제목에 "처음 알았습니다" 등 공감 트리거 포함</label></div>
+    <div class="cl-item"><input type="checkbox" id="m2" onchange="chk(this)"><label for="m2">프리헤더(미리보기) 텍스트 설정</label></div>
+    <div class="cl-item"><input type="checkbox" id="m3" onchange="chk(this)"><label for="m3">발신자 이름: 조정화 (궁능성시) 설정</label></div>
+    <div class="cl-item"><input type="checkbox" id="m4" onchange="chk(this)"><label for="m4">CTA 버튼 링크 UTM 파라미터 포함</label></div>
+    <div class="cl-item"><input type="checkbox" id="m5" onchange="chk(this)"><label for="m5">테스트 발송으로 모바일 화면 확인</label></div>
+    <div class="cl-item"><input type="checkbox" id="m6" onchange="chk(this)"><label for="m6">수신 거부 링크 정상 작동</label></div>
+    <div class="cl-item"><input type="checkbox" id="m7" onchange="chk(this)"><label for="m7">예약: 목요일 오전 10시 설정</label></div>
+  </div>
+
+</div>
+</div>
+
+<!-- ======= 하단 전체 타임라인 요약 ======= -->
+<div style="max-width:840px;margin:0 auto;padding:0 20px 48px;">
+  <div style="font-family:'Noto Serif KR',serif;font-size:16px;font-weight:700;margin-bottom:14px;padding-top:28px;border-top:2px solid var(--mist)">📋 전체 실행 타임라인 요약</div>
+  <table class="stable">
+    <thead><tr><th>Day</th><th>채널</th><th>핵심 작업</th><th>소요 시간</th><th>목적</th></tr></thead>
+    <tbody>
+      <tr><td class="t-step" style="color:var(--gold)">Day 0</td><td>📋 네이버 카페</td><td>허브 후기 발행 (허브 원소스)</td><td>30분</td><td>신뢰·공동체 축적</td></tr>
+      <tr><td class="t-step" style="color:#c13584">Day 1</td><td>📸 인스타그램</td><td>캐러셀 7장 제작·발행</td><td>40분</td><td>도달·인지 확산</td></tr>
+      <tr><td class="t-step" style="color:#19a557">Day 2</td><td>📝 네이버 블로그</td><td>SEO 글 작성·발행</td><td>60분</td><td>검색 트래픽 누적</td></tr>
+      <tr><td class="t-step" style="color:#e62117">Day 3</td><td>▶️ 유튜브 쇼츠</td><td>60초 영상 편집·업로드</td><td>60분</td><td>알고리즘 확산</td></tr>
+      <tr><td class="t-step" style="color:#b89a00">Day 4</td><td>💬 카카오채널</td><td>이미지형 메시지 예약 발송</td><td>15분</td><td>구독자 직접 환기</td></tr>
+      <tr><td class="t-step" style="color:var(--sky)">Day 5</td><td>📧 뉴스레터</td><td>스티비 작성·목요 오전 10시 발송</td><td>45분</td><td>충성 팬 전환</td></tr>
+    </tbody>
+  </table>
+  <div style="background:var(--ink);border-radius:var(--r);padding:18px 20px;margin-top:16px;color:#ddd;font-size:13px;line-height:1.85;">
+    <span style="color:var(--gold);font-weight:700">⏱️ 총 소요 시간:</span> 약 <b style="color:#fff">4시간 10분</b> (6일에 나눠 진행) | 
+    <span style="color:var(--gold);font-weight:700">인력:</span> <b style="color:#fff">1인 가능</b> (2~5인 팀 시 역할 분담 권장) |
+    <span style="color:var(--gold);font-weight:700">예산:</span> <b style="color:#fff">0원</b> (유료 광고 없이 운영 가능)
+  </div>
+</div>
+
+<script>
+const panels = ['blog','yt','kakao','insta','mail'];
+const tabs = document.querySelectorAll('.ctab');
+
+function show(id){
+  panels.forEach(p => {
+    document.getElementById('p-'+p).classList.remove('on');
+  });
+  document.getElementById('p-'+id).classList.add('on');
+  tabs.forEach((t,i) => t.classList.toggle('on', panels[i]===id));
+  window.scrollTo(0, document.querySelector('.ctabs').offsetTop - 10);
+}
+
+function chk(el){
+  el.nextElementSibling.classList.toggle('done', el.checked);
+}
+</script>
+</body>
+</html>
